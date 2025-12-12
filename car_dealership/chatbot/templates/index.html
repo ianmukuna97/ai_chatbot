@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MX Dealership - AI Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 min-h-screen flex items-center justify-center p-4">
+    
+    <div class="w-full max-w-7xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col h-[90vh]">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-6 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-car text-3xl"></i>
+                <div>
+                    <h1 class="text-2xl font-bold">MX Dealership</h1>
+                    <p class="text-sm text-indigo-200">AI-Powered Assistant</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                <span class="text-sm">Online</span>
+            </div>
+        </div>
+
+        <div class="flex flex-1 overflow-hidden">
+            
+            <!-- Sidebar - Vehicle Inventory -->
+            <div class="w-80 bg-gray-50 border-r border-gray-200 overflow-y-auto p-6 hidden lg:block">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    <i class="fas fa-list"></i>
+                    Featured Vehicles
+                </h3>
+                
+                <div id="vehicleList" class="space-y-4">
+                    <!-- Sample vehicles - will be populated dynamically -->
+                    <div class="bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-shadow cursor-pointer border border-gray-200">
+                        <h4 class="font-semibold text-indigo-600 mb-2">2024 Toyota Camry</h4>
+                        <p class="text-xs text-gray-600 mb-1"><i class="fas fa-tag mr-1"></i>Sedan • New</p>
+                        <p class="text-xs text-gray-600 mb-1"><i class="fas fa-tachometer-alt mr-1"></i>0 miles</p>
+                        <p class="text-xs text-gray-600 mb-2"><i class="fas fa-palette mr-1"></i>Silver</p>
+                        <p class="text-lg font-bold text-green-600">$28,500</p>
+                        <button onclick="askAboutVehicle('2024 Toyota Camry')" class="mt-2 w-full bg-indigo-100 text-indigo-700 text-xs py-2 rounded-lg hover:bg-indigo-200 transition-colors">
+                            Ask About This
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-shadow cursor-pointer border border-gray-200">
+                        <h4 class="font-semibold text-indigo-600 mb-2">2023 Honda CR-V</h4>
+                        <p class="text-xs text-gray-600 mb-1"><i class="fas fa-tag mr-1"></i>SUV • Used</p>
+                        <p class="text-xs text-gray-600 mb-1"><i class="fas fa-tachometer-alt mr-1"></i>15,200 miles</p>
+                        <p class="text-xs text-gray-600 mb-2"><i class="fas fa-palette mr-1"></i>Blue</p>
+                        <p class="text-lg font-bold text-green-600">$32,900</p>
+                        <button onclick="askAboutVehicle('2023 Honda CR-V')" class="mt-2 w-full bg-indigo-100 text-indigo-700 text-xs py-2 rounded-lg hover:bg-indigo-200 transition-colors">
+                            Ask About This
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-shadow cursor-pointer border border-gray-200">
+                        <h4 class="font-semibold text-indigo-600 mb-2">2024 Ford F-150</h4>
+                        <p class="text-xs text-gray-600 mb-1"><i class="fas fa-tag mr-1"></i>Truck • New</p>
+                        <p class="text-xs text-gray-600 mb-1"><i class="fas fa-tachometer-alt mr-1"></i>0 miles</p>
+                        <p class="text-xs text-gray-600 mb-2"><i class="fas fa-palette mr-1"></i>Black</p>
+                        <p class="text-lg font-bold text-green-600">$45,999</p>
+                        <button onclick="askAboutVehicle('2024 Ford F-150')" class="mt-2 w-full bg-indigo-100 text-indigo-700 text-xs py-2 rounded-lg hover:bg-indigo-200 transition-colors">
+                            Ask About This
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-indigo-50 rounded-xl p-4 border border-indigo-100">
+                    <h4 class="font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                        <i class="fas fa-lightbulb text-yellow-500"></i>
+                        Quick Actions
+                    </h4>
+                    <div class="space-y-2">
+                        <button onclick="sendQuickMessage('Show me SUVs under $40,000')" class="w-full text-left text-sm text-gray-700 hover:text-indigo-600 transition-colors py-2 px-3 rounded-lg hover:bg-white">
+                            <i class="fas fa-search mr-2"></i>Browse SUVs
+                        </button>
+                        <button onclick="sendQuickMessage('I want to schedule a test drive')" class="w-full text-left text-sm text-gray-700 hover:text-indigo-600 transition-colors py-2 px-3 rounded-lg hover:bg-white">
+                            <i class="fas fa-calendar mr-2"></i>Schedule Test Drive
+                        </button>
+                        <button onclick="sendQuickMessage('Tell me about financing options')" class="w-full text-left text-sm text-gray-700 hover:text-indigo-600 transition-colors py-2 px-3 rounded-lg hover:bg-white">
+                            <i class="fas fa-dollar-sign mr-2"></i>Financing Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Section -->
+            <div class="flex-1 flex flex-col">
+                
+                <!-- Chat Messages -->
+                <div id="chatMessages" class="flex-1 overflow-y-auto p-6 bg-gray-100 space-y-4">
+                    
+                    <!-- Welcome Message -->
+                    <div class="flex gap-3 animate-fade-in">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white flex-shrink-0">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="bg-white rounded-2xl rounded-tl-sm p-4 shadow-md border border-gray-200 max-w-2xl">
+                                <p class="text-gray-800">👋 Welcome to MX Dealership! I'm your AI assistant.</p>
+                                <p class="text-gray-800 mt-2">I can help you find the perfect vehicle, answer questions about our inventory, schedule test drives, and provide information about financing options.</p>
+                                <p class="text-gray-800 mt-2">How can I assist you today?</p>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">Just now</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Typing Indicator -->
+                <div id="typingIndicator" class="hidden px-6 pb-4 bg-gray-100">
+                    <div class="flex gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="bg-white rounded-2xl rounded-tl-sm p-4 shadow-md border border-gray-200">
+                            <div class="flex gap-1">
+                                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="border-t border-gray-200 bg-white p-6">
+                    <form id="chatForm" class="flex gap-4">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Type your message here..." 
+                            class="flex-1 px-6 py-4 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                            required
+                        >
+                        <button 
+                            type="submit" 
+                            class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-full hover:from-indigo-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl flex items-center gap-2 font-semibold"
+                        >
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Send</span>
+                        </button>
+                    </form>
+                    
+                    <!-- Quick Reply Buttons -->
+                    <div class="flex gap-2 mt-4 flex-wrap">
+                        <button onclick="sendQuickMessage('Show me your inventory')" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full text-sm transition-colors">
+                            View Inventory
+                        </button>
+                        <button onclick="sendQuickMessage('What are your best deals?')" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full text-sm transition-colors">
+                            Best Deals
+                        </button>
+                        <button onclick="sendQuickMessage('Do you have electric vehicles?')" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full text-sm transition-colors">
+                            Electric Vehicles
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Configuration
+        const API_BASE_URL = 'http://127.0.0.1:8000/api';
+        let sessionId = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVehicles();
+        });
+
+        // Handle form submission
+        document.getElementById('chatForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                await sendMessage(message);
+                input.value = '';
+            }
+        });
+
+        // Send message function
+        async function sendMessage(message) {
+            // Add user message to chat
+            addMessageToChat('user', message);
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/chat/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        session_id: sessionId
+                    })
+                });
+
+                const data = await response.json();
+                
+                // Store session ID
+                if (data.session_id) {
+                    sessionId = data.session_id;
+                }
+
+                // Hide typing indicator
+                hideTypingIndicator();
+                
+                // Add bot response to chat
+                addMessageToChat('bot', data.message);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                hideTypingIndicator();
+                addMessageToChat('bot', 'Sorry, I encountered an error. Please make sure the Django backend is running on http://localhost:8000');
+            }
+        }
+
+        // Add message to chat UI
+        function addMessageToChat(role, content) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex gap-3 animate-fade-in';
+            
+            if (role === 'user') {
+                messageDiv.classList.add('justify-end');
+                messageDiv.innerHTML = `
+                    <div class="flex-1 flex flex-col items-end">
+                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl rounded-tr-sm p-4 shadow-md max-w-2xl">
+                            <p>${escapeHtml(content)}</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">${getCurrentTime()}</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white flex-shrink-0">
+                        <i class="fas fa-user"></i>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white flex-shrink-0">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="bg-white rounded-2xl rounded-tl-sm p-4 shadow-md border border-gray-200 max-w-2xl">
+                            <p class="text-gray-800 whitespace-pre-line">${escapeHtml(content)}</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">${getCurrentTime()}</p>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Quick message functions
+        function sendQuickMessage(message) {
+            sendMessage(message);
+        }
+
+        function askAboutVehicle(vehicleName) {
+            sendMessage(`Tell me more about the ${vehicleName}`);
+        }
+
+        // Show/hide typing indicator
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').classList.remove('hidden');
+            document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').classList.add('hidden');
+        }
+
+        // Load vehicles from API
+        async function loadVehicles() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/vehicles/`);
+                const vehicles = await response.json();
+                
+                const vehicleList = document.getElementById('vehicleList');
+                vehicleList.innerHTML = '';
+                
+                vehicles.slice(0, 5).forEach(vehicle => {
+                    const vehicleCard = createVehicleCard(vehicle);
+                    vehicleList.appendChild(vehicleCard);
+                });
+            } catch (error) {
+                console.error('Error loading vehicles:', error);
+            }
+        }
+
+        // Create vehicle card element
+        function createVehicleCard(vehicle) {
+            const div = document.createElement('div');
+            div.className = 'bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-shadow cursor-pointer border border-gray-200';
+            div.innerHTML = `
+                <h4 class="font-semibold text-indigo-600 mb-2">${vehicle.year} ${vehicle.make} ${vehicle.model}</h4>
+                <p class="text-xs text-gray-600 mb-1"><i class="fas fa-tag mr-1"></i>${vehicle.vehicle_type} • ${vehicle.condition}</p>
+                <p class="text-xs text-gray-600 mb-1"><i class="fas fa-tachometer-alt mr-1"></i>${vehicle.mileage.toLocaleString()} miles</p>
+                <p class="text-xs text-gray-600 mb-2"><i class="fas fa-palette mr-1"></i>${vehicle.color}</p>
+                <p class="text-lg font-bold text-green-600">$${parseFloat(vehicle.price).toLocaleString()}</p>
+                <button onclick="askAboutVehicle('${vehicle.year} ${vehicle.make} ${vehicle.model}')" class="mt-2 w-full bg-indigo-100 text-indigo-700 text-xs py-2 rounded-lg hover:bg-indigo-200 transition-colors">
+                    Ask About This
+                </button>
+            `;
+            return div;
+        }
+
+        // Utility functions
+        function getCurrentTime() {
+            return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+
+    <style>
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fade-in 0.3s ease-out;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+
+</body>
+</html>
